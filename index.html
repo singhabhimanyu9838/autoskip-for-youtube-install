@@ -214,10 +214,48 @@
         }
 
         footer {
+            display: grid;
+            justify-items: center;
+            gap: .25rem;
             margin-top: 1rem;
             text-align: center;
             color: var(--muted);
             font-size: .85rem;
+        }
+
+        .credit {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            column-gap: .4rem;
+            margin: 0;
+        }
+
+        .credit-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            min-height: 44px;
+            padding: .35rem .7rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--text);
+            font-weight: 650;
+            text-decoration: none;
+            transition: background-color .18s, border-color .18s;
+        }
+
+        .credit-link:hover {
+            border-color: var(--accent);
+            background: var(--glow);
+        }
+
+        .linkedin-icon {
+            flex: none;
+            width: 1.25rem;
+            height: 1.25rem;
         }
 
         @media (min-width: 36rem) {
@@ -226,7 +264,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .spinner { animation: none; }
-            .action { transition: none; }
+            .action, .credit-link { transition: none; }
         }
     </style>
 </head>
@@ -252,7 +290,19 @@
             <a class="store" id="store-link" href="https://microsoftedge.microsoft.com/addons/detail/noamocdmmaggmapebaedafmogfokghbc">Visit Extension Store</a>
         </article>
     </main>
-    <footer><small>&copy; AutoSkip for YouTube</small></footer>
+    <footer>
+        <small>&copy; AutoSkip for YouTube</small>
+        <p class="credit">
+            <span>Developed by</span>
+            <a class="credit-link" href="https://www.linkedin.com/in/abhimanyu-singh-95a55s/" aria-label="Abhimanyu Singh on LinkedIn">
+                <svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect width="24" height="24" rx="5" fill="#0a66c2"/>
+                    <path fill="#fff" d="M6 9h3v9H6zm1.5-4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2ZM11 9h2.8v1.2A3.3 3.3 0 0 1 16.5 9c2.1 0 3.5 1.3 3.5 3.8V18h-3v-4.6c0-1.2-.5-1.8-1.5-1.8S14 12.3 14 13.5V18h-3z"/>
+                </svg>
+                <span>Abhimanyu Singh</span>
+            </a>
+        </p>
+    </footer>
 
     <script>
         const storeUrl = document.getElementById("store-link").href;
