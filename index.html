@@ -1,39 +1,344 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Install AutoSkip</title>
-</head>
-<body>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Install AutoSkip for YouTube | Microsoft Edge</title>
+    <meta name="description" content="Install AutoSkip for YouTube from Microsoft Edge Add-ons. Skip. Watch. Enjoy.">
+    <link rel="canonical" href="https://singhabhimanyu9838.github.io/autoskip-for-youtube-install/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AutoSkip for YouTube">
+    <meta property="og:title" content="AutoSkip for YouTube | YouTube Ads? Gone!">
+    <meta property="og:description" content="Skip. Watch. Enjoy. Get AutoSkip for YouTube from Microsoft Edge Add-ons.">
+    <meta property="og:url" content="https://singhabhimanyu9838.github.io/autoskip-for-youtube-install/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="AutoSkip for YouTube | YouTube Ads? Gone!">
+    <meta name="twitter:description" content="Skip. Watch. Enjoy. Get AutoSkip for YouTube from Microsoft Edge Add-ons.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c52d47'/%3E%3Cpath d='M17 20l20 12-20 12zm22 0h7v24h-7z' fill='white'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --background: #f5f6fa;
+            --surface: #fff;
+            --text: #171a2a;
+            --muted: #545b70;
+            --border: #dce0eb;
+            --accent: #b32441;
+            --accent-hover: #941b34;
+            --glow: #fce2e8;
+            --shadow: 0 24px 70px #29223e14;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
 
-    <h2>AutoSkip for YouTube</h2>
-    <p>Redirecting you to Microsoft Edge...</p>
-
-    <button onclick="openEdge()">
-        Open Microsoft Edge
-    </button>
-
-    <p>
-        <a id="fallback">Visit Extension Store</a>
-    </p>
-
-    <script>
-        const url = "https://microsoftedge.microsoft.com/addons/detail/noamocdmmaggmapebaedafmogfokghbc";
-
-        function openEdge() {
-            if (navigator.userAgent.includes("Edg/")) {
-                window.location.replace(url);
-            } else {
-                window.location.href = "microsoft-edge:" + url;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #11121c;
+                --surface: #1b1d2b;
+                --text: #f6f3fa;
+                --muted: #b9bed0;
+                --border: #3d4054;
+                --accent: #ad2644;
+                --accent-hover: #921d37;
+                --glow: #3b1e30;
+                --shadow: 0 24px 70px #0005;
             }
         }
 
-        document.getElementById("fallback").href = url;
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
 
-        // Attempt automatic redirection
-        window.onload = openEdge;
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            padding: clamp(1rem, 4vw, 3rem);
+            color: var(--text);
+            background: radial-gradient(ellipse at top, var(--glow), transparent 62%), var(--background);
+            line-height: 1.5;
+        }
+
+        main {
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+
+        .card {
+            width: min(100%, 38rem);
+            min-width: 0;
+            padding: clamp(1.25rem, 5vw, 3rem);
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: clamp(1.25rem, 4vw, 2rem);
+            box-shadow: var(--shadow);
+            overflow-wrap: anywhere;
+        }
+
+        .mark {
+            display: grid;
+            place-items: center;
+            width: 3.75rem;
+            height: 3.75rem;
+            margin-inline: auto;
+            border-radius: 1.15rem;
+            background: linear-gradient(145deg, #d53d58, #a52040);
+            box-shadow: 0 8px 22px #b3244140;
+        }
+
+        .skip {
+            display: flex;
+            align-items: center;
+            gap: .2rem;
+        }
+
+        .skip::before {
+            content: "";
+            border-block: .65rem solid transparent;
+            border-left: 1rem solid white;
+        }
+
+        .skip::after {
+            content: "";
+            width: .22rem;
+            height: 1.3rem;
+            border-radius: .1rem;
+            background: white;
+        }
+
+        .brand {
+            margin: 1rem 0 .55rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            line-height: 1.06;
+            letter-spacing: -.045em;
+        }
+
+        .subtitle {
+            margin: .8rem 0 0;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 3vw, 1.25rem);
+        }
+
+        .status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: .6rem;
+            margin: 1.65rem 0 1rem;
+            padding: .75rem;
+            border: 1px solid var(--border);
+            border-radius: .9rem;
+            background: var(--background);
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .spinner {
+            flex: none;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid var(--border);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(1turn); } }
+
+        .actions {
+            display: grid;
+            gap: .65rem;
+        }
+
+        .action, .store {
+            display: inline-grid;
+            place-items: center;
+            min-height: 48px;
+            padding: .65rem .85rem;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .action {
+            border: 1px solid var(--border);
+            border-radius: .8rem;
+            color: var(--text);
+            background: var(--surface);
+            transition: background-color .18s, border-color .18s;
+        }
+
+        .action:hover { background: var(--background); }
+
+        .primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .primary:hover { background: var(--accent-hover); }
+
+        .store {
+            margin-top: .35rem;
+            color: var(--text);
+            text-underline-offset: .2em;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--text);
+            outline-offset: 3px;
+        }
+
+        .copy-result:not(:empty) {
+            margin: .8rem 0 0;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .manual-copy {
+            width: 100%;
+            min-height: 48px;
+            margin-top: .5rem;
+            padding: .5rem;
+            border: 1px solid var(--border);
+            border-radius: .5rem;
+            font: inherit;
+        }
+
+        footer {
+            margin-top: 1rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        @media (min-width: 36rem) {
+            .actions { grid-auto-flow: column; grid-auto-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spinner { animation: none; }
+            .action { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <article class="card" aria-labelledby="tagline">
+            <span class="mark" aria-hidden="true"><span class="skip"></span></span>
+            <p class="brand">AutoSkip for YouTube</p>
+            <h1 id="tagline">YouTube Ads? Gone!</h1>
+            <p class="subtitle">Skip. Watch. Enjoy.</p>
+
+            <div class="status" role="status">
+                <span class="spinner" id="spinner" aria-hidden="true" hidden></span>
+                <span id="redirect-status">Visit Microsoft Edge Add-ons to get AutoSkip.</span>
+            </div>
+
+            <div class="actions" id="actions" hidden>
+                <button class="action primary" id="open-edge" type="button" hidden>Open Microsoft Edge</button>
+                <button class="action" id="copy-link" type="button">Copy Extension Link</button>
+            </div>
+            <div class="copy-result" id="copy-result" role="status"></div>
+            <input class="manual-copy" id="manual-copy" aria-label="Extension store URL" readonly hidden>
+            <a class="store" id="store-link" href="https://microsoftedge.microsoft.com/addons/detail/noamocdmmaggmapebaedafmogfokghbc">Visit Extension Store</a>
+        </article>
+    </main>
+    <footer><small>&copy; AutoSkip for YouTube</small></footer>
+
+    <script>
+        const storeUrl = document.getElementById("store-link").href;
+        const openButton = document.getElementById("open-edge");
+        const statusText = document.getElementById("redirect-status");
+        const spinner = document.getElementById("spinner");
+        const copyResult = document.getElementById("copy-result");
+        const manualCopy = document.getElementById("manual-copy");
+        const userAgent = navigator.userAgent;
+        const platform = navigator.userAgentData?.platform || navigator.platform || "";
+        const isMobile = navigator.userAgentData?.mobile === true ||
+            /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(userAgent) ||
+            (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+        const isWindows = !isMobile && (/^Win/i.test(platform) || /Windows NT/i.test(userAgent));
+        const isDesktop = !isMobile && !/CrOS/i.test(userAgent) &&
+            (isWindows || /Mac|Linux/i.test(platform) || /Macintosh|Linux/i.test(userAgent));
+        const isDesktopEdge = isDesktop && /\bEdg\//.test(userAgent);
+        const isEmbedded = window.top !== window.self ||
+            /Instagram|FBAN|FBAV|LinkedInApp|LinkedIn\/|WhatsApp|Twitter|Snapchat|TikTok|MicroMessenger|WebView|; wv\b/i.test(userAgent);
+        const attemptKey = "autoskip-edge-launch-attempted";
+        const fallbackMessage = "If Edge didn’t open, use Open Microsoft Edge or visit the store directly.";
+        let redirectTimer;
+
+        function showStatus(message, loading = false) {
+            statusText.textContent = message;
+            spinner.hidden = !loading;
+        }
+
+        function launchEdge() {
+            clearTimeout(redirectTimer);
+            showStatus("Redirecting you to Microsoft Edge...", true);
+            redirectTimer = setTimeout(() => showStatus(fallbackMessage), 2400);
+
+            try {
+                if (isDesktopEdge) {
+                    window.location.replace(storeUrl);
+                } else {
+                    window.location.href = "microsoft-edge:" + storeUrl;
+                }
+            } catch {
+                clearTimeout(redirectTimer);
+                showStatus(fallbackMessage);
+            }
+        }
+
+        function shouldAutoLaunch() {
+            // Limit automatic prompts to one attempt per tab, including reloads.
+            try {
+                if (sessionStorage.getItem(attemptKey)) return false;
+                sessionStorage.setItem(attemptKey, "1");
+            } catch {
+                // Storage can be unavailable in private or sandboxed contexts.
+                const navigation = performance.getEntriesByType("navigation")[0];
+                if (navigation && navigation.type !== "navigate") return false;
+            }
+            return true;
+        }
+
+        openButton.addEventListener("click", launchEdge);
+        document.getElementById("copy-link").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(storeUrl);
+                manualCopy.hidden = true;
+                copyResult.textContent = "Extension link copied.";
+            } catch {
+                manualCopy.value = storeUrl;
+                manualCopy.hidden = false;
+                copyResult.textContent = "Select and copy the extension link below.";
+                manualCopy.focus();
+                manualCopy.select();
+            }
+        });
+
+        document.getElementById("actions").hidden = false;
+        openButton.hidden = !(isWindows || isDesktopEdge) || isEmbedded;
+
+        if (isEmbedded) {
+            showStatus("Open this page in Microsoft Edge on a desktop to install AutoSkip.");
+        } else if (isDesktopEdge) {
+            launchEdge();
+        } else if (isWindows) {
+            if (shouldAutoLaunch()) launchEdge();
+            else showStatus(fallbackMessage);
+        } else {
+            showStatus("To install AutoSkip, open the extension store in Microsoft Edge on a desktop.");
+        }
     </script>
-
 </body>
 </html>
