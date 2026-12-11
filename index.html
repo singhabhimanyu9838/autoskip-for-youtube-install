@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Install AutoSkip</title>
+</head>
+<body>
+
+    <h2>AutoSkip for YouTube</h2>
+    <p>Redirecting you to Microsoft Edge...</p>
+
+    <button onclick="openEdge()">
+        Open Microsoft Edge
+    </button>
+
+    <p>
+        <a id="fallback">Visit Extension Store</a>
+    </p>
+
+    <script>
+        const url = "https://microsoftedge.microsoft.com/addons/detail/noamocdmmaggmapebaedafmogfokghbc";
+
+        function openEdge() {
+            if (navigator.userAgent.includes("Edg/")) {
+                window.location.replace(url);
+            } else {
+                window.location.href = "microsoft-edge:" + url;
+            }
+        }
+
+        document.getElementById("fallback").href = url;
+
+        // Attempt automatic redirection
+        window.onload = openEdge;
+    </script>
+
+</body>
+</html>
